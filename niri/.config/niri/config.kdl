@@ -145,7 +145,7 @@ layout {
     // preset-window-heights { }
 
     // You can change the default width of the new windows.
-    // default-column-width { proportion 1.0; }
+    default-column-width { proportion 1.0; }
     // If you leave the brackets empty, the windows themselves will decide their initial width.
     // default-column-width {}
 
@@ -332,16 +332,40 @@ window-rule {
     open-floating true
 }
 
-// // Declare a workspace named "chat" that opens on the "DP-2" output.
-// workspace "chat" {
-//     open-on-output "DP-2"
-// }
+workspace "main" {
+    open-on-output "DP-1"
+}
 
-// // Open Fractal on the "chat" workspace, if it runs at niri startup.
-// window-rule {
-//     match at-startup=true app-id=r#"^org\.gnome\.Fractal$"#
-//     open-on-workspace "chat"
-// }
+workspace "second" {
+    open-on-output "DP-1"
+}
+
+// Always open ghostty on workspace 1 on main output (DP-1)
+window-rule {
+    match app-id=r#"ghostty$"#
+    open-on-workspace "main"
+    open-on-output "DP-1"
+}
+
+// Always open Firefox on workspace 2 on main output (DP-1)
+window-rule {
+    match app-id=r#"firefox$"#
+    open-on-workspace "second"
+    open-on-output "DP-1"
+}
+
+// Open YouTube PWA on second output (DVI-D-1)
+window-rule {
+    match app-id=r#"chrome"# title=r#"YouTube"#
+    open-on-output "DVI-D-1"
+}
+
+// Open Deezer PWA on second output (DVI-D-1)
+window-rule {
+    match app-id=r#"chrome"# title=r#"Deezer"#
+    open-on-output "DVI-D-1"
+}
+
 
 binds {
     // Keys consist of modifiers separated by + signs, followed by an XKB key name
@@ -363,8 +387,8 @@ binds {
 
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
-    Mod+Shift+P { power-off-monitors; }
-    Mod+Shift+S hotkey-overlay-title="Power off" { spawn "sh" "-c" "printf '%s\\n' 'Power off' 'Cancel' | fuzzel --dmenu | grep -qx 'Power off' && systemctl poweroff"; }
+    // Mod+Shift+P { power-off-monitors; }
+    Mod+Shift+P hotkey-overlay-title="Power off" { spawn "sh" "-c" "printf '%s\\n' 'Power off' 'Cancel' | fuzzel --dmenu | grep -qx 'Power off' && systemctl poweroff"; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
