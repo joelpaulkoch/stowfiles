@@ -10,11 +10,12 @@ if status is-interactive
     abbr mt 'mix test'
     abbr mtl 'mix test --listen-on-stdin'
 
-    abbr be 'bundle exec'
-    abbr rubo 'bundle exec rubocop -A'
-    abbr rsp 'bundle exec rspec'
+    abbr be 'bin/bundle exec'
+    abbr rubo 'bin/bundle exec rubocop -A'
+    abbr rsp 'bin/bundle exec rspec'
 
     abbr oc opencode
+    abbr vy 'vibe --yolo'
     abbr pf pitchfork
     abbr ghprf 'gh pr create --fill-first --web'
 
