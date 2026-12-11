@@ -17,6 +17,7 @@ if status is-interactive
     abbr oc opencode
     abbr vy 'vibe --yolo'
     abbr pf pitchfork
+    abbr rfg rainfrog
     abbr ghprf 'gh pr create --fill-first --web'
 
     # Environment
