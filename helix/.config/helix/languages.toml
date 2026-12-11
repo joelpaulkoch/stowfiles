@@ -28,21 +28,21 @@ file-types = ["rb", "haml"]
 [[language]]
 name = "typescript"
 roots = ["deno.json", "deno.jsonc", "package.json"]
-auto-format = true
+auto-format = false
 language-servers = ["deno-lsp"]
 
 [[language]]
 name = "javascript"
 roots = ["deno.json", "deno.jsonc", "package.json"]
-auto-format = true
+auto-format = false
 language-servers = ["deno-lsp"]
 
 [[language]]
 name = "json"
-auto-format = true
+auto-format = false
 language-servers = ["deno-lsp"]
 
 [[language]]
 name = "css"
-auto-format = true
+auto-format = false
 language-servers = ["deno-lsp"]
