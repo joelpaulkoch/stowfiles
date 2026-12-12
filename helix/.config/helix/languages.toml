@@ -10,6 +10,11 @@ command = "deno"
 args = ["lsp"]
 config.deno.enable = true
 
+[language-server.roc]
+command = "roc"
+args = ["experimental-lsp"]
+
+
 [[language]]
 name = "elixir"
 language-servers = ["expert"]
@@ -46,3 +51,18 @@ language-servers = ["deno-lsp"]
 name = "css"
 auto-format = false
 language-servers = ["deno-lsp"]
+
+[[language]]
+name = "roc"
+scope = "source.roc"
+file-types = ["roc"]
+shebangs = ["roc"]
+comment-token = "#"
+indent = { tab-width = 4, unit = "    " }
+language-servers = ["roc"]
+auto-format = true
+
+[[grammar]]
+name = "roc"
+source = { git = "https://github.com/faldor20/tree-sitter-roc.git", rev = "dbff3e8d78c7c2defd727188466fc91d4ee61ca8" }
+
